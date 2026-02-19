@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>BabyTrack - Suivi Bébé</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👶</text></svg>">
+    <meta name="theme-color" content="#6c5ce7">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">BabyTrack</h1>
+                <div class="header-actions">
+                    <button id="btn-sync" class="btn-icon" title="Sync / Partager">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                    </button>
+                    <button id="btn-settings" class="btn-icon" title="Paramètres">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Baby Name Banner -->
+        <div class="baby-banner" id="baby-banner">
+            <span class="baby-emoji">👶</span>
+            <span class="baby-name" id="baby-name-display">Mon Bébé</span>
+            <button class="btn-edit-name" id="btn-edit-name" title="Modifier le nom">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+        </div>
+
+        <!-- Today Summary -->
+        <div class="summary-cards">
+            <div class="summary-card bottle-card">
+                <div class="summary-icon">🍼</div>
+                <div class="summary-info">
+                    <div class="summary-count" id="today-bottles">0</div>
+                    <div class="summary-label">biberons aujourd'hui</div>
+                    <div class="summary-detail" id="today-bottles-ml">0 ml au total</div>
+                </div>
+            </div>
+            <div class="summary-card diaper-card">
+                <div class="summary-icon">👶</div>
+                <div class="summary-info">
+                    <div class="summary-count" id="today-diapers">0</div>
+                    <div class="summary-label">couches aujourd'hui</div>
+                    <div class="summary-detail" id="today-diapers-detail">0 pipi / 0 caca</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <button class="btn-action btn-bottle" id="btn-add-bottle">
+                <span class="action-icon">🍼</span>
+                <span class="action-text">Biberon</span>
+            </button>
+            <button class="btn-action btn-diaper" id="btn-add-diaper">
+                <span class="action-icon">🧷</span>
+                <span class="action-text">Couche</span>
+            </button>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-nav">
+            <button class="tab active" data-tab="timeline">Historique</button>
+            <button class="tab" data-tab="stats">Statistiques</button>
+        </div>
+
+        <!-- Timeline Tab -->
+        <div class="tab-content active" id="tab-timeline">
+            <div class="timeline" id="timeline">
+                <div class="empty-state" id="empty-timeline">
+                    <div class="empty-icon">📝</div>
+                    <p>Aucune entrée pour aujourd'hui</p>
+                    <p class="empty-hint">Appuyez sur un bouton ci-dessus pour commencer</p>
+                </div>
+            </div>
+            <div class="date-nav">
+                <button class="btn-date-nav" id="btn-prev-day">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <span class="current-date" id="current-date">Aujourd'hui</span>
+                <button class="btn-date-nav" id="btn-next-day">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Tab -->
+        <div class="tab-content" id="tab-stats">
+            <div class="stats-container">
+                <div class="stats-period">
+                    <button class="stats-period-btn active" data-period="7">7 jours</button>
+                    <button class="stats-period-btn" data-period="14">14 jours</button>
+                    <button class="stats-period-btn" data-period="30">30 jours</button>
+                </div>
+                <div class="stat-section">
+                    <h3>🍼 Biberons</h3>
+                    <div class="stat-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="stat-avg-bottles">-</div>
+                            <div class="stat-desc">Moy. / jour</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="stat-avg-ml">-</div>
+                            <div class="stat-desc">Moy. ml / jour</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="stat-total-bottles">-</div>
+                            <div class="stat-desc">Total biberons</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="stat-total-ml">-</div>
+                            <div class="stat-desc">Total ml</div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chart-bottles"></canvas>
+                    </div>
+                </div>
+                <div class="stat-section">
+                    <h3>🧷 Couches</h3>
+                    <div class="stat-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="stat-avg-diapers">-</div>
+                            <div class="stat-desc">Moy. / jour</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="stat-pee-ratio">-</div>
+                            <div class="stat-desc">% pipi</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="stat-total-diapers">-</div>
+                            <div class="stat-desc">Total couches</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="stat-poo-count">-</div>
+                            <div class="stat-desc">Total caca</div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chart-diapers"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add Bottle -->
+    <div class="modal-overlay" id="modal-bottle">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>🍼 Nouveau biberon</h2>
+                <button class="btn-close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Quantité (ml)</label>
+                    <div class="quantity-selector">
+                        <button class="qty-btn" data-delta="-10">-10</button>
+                        <input type="number" id="bottle-ml" value="90" min="0" max="500" step="10">
+                        <button class="qty-btn" data-delta="+10">+10</button>
+                    </div>
+                    <div class="quick-qty">
+                        <button class="quick-qty-btn" data-value="60">60ml</button>
+                        <button class="quick-qty-btn" data-value="90">90ml</button>
+                        <button class="quick-qty-btn" data-value="120">120ml</button>
+                        <button class="quick-qty-btn" data-value="150">150ml</button>
+                        <button class="quick-qty-btn" data-value="180">180ml</button>
+                        <button class="quick-qty-btn" data-value="210">210ml</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Heure</label>
+                    <input type="datetime-local" id="bottle-time">
+                </div>
+                <div class="form-group">
+                    <label>Note (optionnel)</label>
+                    <input type="text" id="bottle-note" placeholder="Ex: bien bu, un peu régurgité...">
+                </div>
+                <div class="form-group">
+                    <label>Enregistré par</label>
+                    <div class="parent-selector">
+                        <button class="parent-btn active" data-parent="maman">👩 Maman</button>
+                        <button class="parent-btn" data-parent="papa">👨 Papa</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel">Annuler</button>
+                <button class="btn-save" id="btn-save-bottle">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add Diaper -->
+    <div class="modal-overlay" id="modal-diaper">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>🧷 Nouvelle couche</h2>
+                <button class="btn-close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Type</label>
+                    <div class="diaper-type-selector">
+                        <button class="diaper-type-btn active" data-type="pipi">💧 Pipi</button>
+                        <button class="diaper-type-btn" data-type="caca">💩 Caca</button>
+                        <button class="diaper-type-btn" data-type="mixte">💧💩 Mixte</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Heure</label>
+                    <input type="datetime-local" id="diaper-time">
+                </div>
+                <div class="form-group">
+                    <label>Note (optionnel)</label>
+                    <input type="text" id="diaper-note" placeholder="Ex: couleur, consistance...">
+                </div>
+                <div class="form-group">
+                    <label>Enregistré par</label>
+                    <div class="parent-selector">
+                        <button class="parent-btn active" data-parent="maman">👩 Maman</button>
+                        <button class="parent-btn" data-parent="papa">👨 Papa</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel">Annuler</button>
+                <button class="btn-save" id="btn-save-diaper">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Settings -->
+    <div class="modal-overlay" id="modal-settings">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Paramètres</h2>
+                <button class="btn-close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Nom du bébé</label>
+                    <input type="text" id="settings-baby-name" placeholder="Mon Bébé">
+                </div>
+                <div class="form-group">
+                    <label>Date de naissance</label>
+                    <input type="date" id="settings-birth-date">
+                </div>
+                <div class="form-group">
+                    <label>Quantité biberon par défaut (ml)</label>
+                    <input type="number" id="settings-default-ml" value="90" min="30" max="300" step="10">
+                </div>
+                <div class="settings-section">
+                    <h3>Données</h3>
+                    <button class="btn-secondary" id="btn-export">Exporter les données (JSON)</button>
+                    <button class="btn-secondary" id="btn-import">Importer des données</button>
+                    <input type="file" id="import-file" accept=".json" style="display:none">
+                    <button class="btn-danger" id="btn-clear-data">Effacer toutes les données</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel">Fermer</button>
+                <button class="btn-save" id="btn-save-settings">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Sync/Share -->
+    <div class="modal-overlay" id="modal-sync">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Partager avec votre partenaire</h2>
+                <button class="btn-close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="sync-info">
+                    <p>Pour partager le suivi avec votre partenaire :</p>
+                    <ol>
+                        <li>Exportez vos données depuis les Paramètres</li>
+                        <li>Envoyez le fichier par message / email</li>
+                        <li>Votre partenaire l'importe dans son application</li>
+                    </ol>
+                    <p class="sync-tip">Astuce : Ouvrez la même URL sur les deux téléphones. Si vous êtes sur le même réseau, les données se synchronisent automatiquement entre les onglets du même navigateur.</p>
+                </div>
+                <div class="share-section">
+                    <h3>Partage rapide</h3>
+                    <button class="btn-primary" id="btn-share-data">Partager les données</button>
+                    <p class="share-hint">Utilise l'API de partage native de votre appareil</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Modal -->
+    <div class="modal-overlay" id="modal-confirm">
+        <div class="modal modal-small">
+            <div class="modal-header">
+                <h2>Confirmer</h2>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-message">Voulez-vous supprimer cette entrée ?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" id="btn-confirm-cancel">Annuler</button>
+                <button class="btn-danger" id="btn-confirm-ok">Supprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
